@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>光遇耳号 - 商品详情</title>
+  <style>
+    :root {
+      --yellow: #ffe84a;
+      --orange: #ff5b35;
+      --red: #ff3548;
+      --text: #202124;
+      --muted: #8b8f97;
+      --line: #eef0f2;
+      --bg: #f6f7f8;
+      --card: #ffffff;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    body { -webkit-tap-highlight-color: transparent; }
+    button { border: 0; font: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .phone {
+      width: min(100%, 480px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 60px;
+      background: #101010;
+      color: #f5f5f5;
+      display: grid;
+      grid-template-columns: 46px 1fr 46px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      display: grid;
+      place-items: center;
+    }
+
+    .top-title { text-align: center; font-weight: 700; font-size: 18px; line-height: 1.1; }
+    .top-sub { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.58); }
+
+    .seller-strip {
+      background: var(--card);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 5px 14px rgba(0,0,0,.05);
+    }
+
+    .seller-strip.hidden { display: none; }
+
+    .mini-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #222;
+      flex: 0 0 auto;
+      letter-spacing: 0;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.08);
+      font-family: "Comic Sans MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+      transform: rotate(-2deg);
+    }
+
+    .seller-strip strong { display: block; font-size: 18px; line-height: 1; }
+    .seller-strip span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .open-app { display: none; }
+
+    .section {
+      background: var(--card);
+      padding: 16px;
+      border-bottom: 7px solid var(--bg);
+    }
+
+    .seller-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #111;
+      flex: 0 0 auto;
+    }
+
+    .seller-name { font-weight: 800; font-size: 17px; }
+    .seller-meta { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .chat-btn {
+      margin-left: auto;
+      background: var(--yellow);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 4px 0 8px;
+    }
+
+    .price {
+      color: var(--red);
+      font-weight: 900;
+      font-size: 42px;
+      letter-spacing: 0;
+      line-height: .95;
+    }
+
+    .price small { font-size: 24px; margin-right: 1px; }
+    .ship-tag {
+      color: #f04a55;
+      border: 1px solid rgba(240,74,85,.5);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 13px;
+      transform: translateY(-5px);
+    }
+
+    .stats {
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .market-pill {
+      margin-left: auto;
+      background: #f4f4f4;
+      color: #303236;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: none;
+    }
+
+    .title {
+      margin: 22px 0 6px;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .desc {
+      font-size: 20px;
+      line-height: 1.55;
+      margin: 0 0 20px;
+      white-space: pre-line;
+    }
+
+    .notice {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 10px;
+    }
+
+    .notice h3 { margin: 0 0 8px; font-size: 17px; }
+    .notice p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .product-img {
+      width: 100%;
+      border-radius: 9px;
+      object-fit: cover;
+      background: #e8e8e8;
+    }
+
+    .image-section {
+      padding-top: 0;
+    }
+
+    .profile-card {
+      margin-top: 14px;
+      padding: 0 0 6px;
+      background: #fff;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 14px;
+    }
+
+    .profile-head img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #111;
+      flex: 0 0 auto;
+    }
+
+    .profile-head strong {
+      display: block;
+      font-size: 19px;
+      line-height: 1.15;
+    }
+
+    .profile-head span {
+      display: block;
+      margin-top: 7px;
+      color: #9aa0a8;
+      font-size: 15px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      min-height: 48px;
+      border-radius: 6px;
+      background: #f6f6f6;
+      color: #2a2a2a;
+      font-size: 16px;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .profile-stats i {
+      width: 1px;
+      height: 24px;
+      background: #d8d8d8;
+      display: block;
+    }
+
+    .profile-stats b {
+      font-weight: 500;
+    }
+
+    .spec-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-label { color: var(--muted); font-size: 14px; width: 48px; flex: 0 0 auto; }
+    .spec-value { font-weight: 800; font-size: 16px; flex: 1; }
+    .chevron { color: #b7bbc1; font-size: 22px; }
+
+    .safety {
+      padding: 12px 16px 98px;
+      color: #8b8f97;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--card);
+      text-align: center;
+    }
+
+    .safety strong { color: #626871; }
+
+    .bottom-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, 480px);
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(16px);
+      padding: 9px 14px calc(9px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: 64px 64px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      border-top: 1px solid rgba(0,0,0,.06);
+      z-index: 30;
+    }
+
+    .bar-action {
+      background: transparent;
+      color: #626871;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      font-size: 12px;
+      min-width: 0;
+    }
+
+    .bar-action svg { width: 25px; height: 25px; stroke-width: 2.2; }
+    .bar-action.active { color: #f6d51d; font-weight: 800; }
+    .bar-action.active svg { fill: #f6d51d; stroke: #2a2a2a; }
+
+    .want-btn, .buy-btn {
+      height: 52px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #222;
+      white-space: nowrap;
+    }
+
+    .want-btn { background: var(--yellow); }
+    .buy-btn { background: var(--orange); color: #fff; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(0,0,0,.78);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .18s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.48);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .overlay.show { display: flex; }
+
+    .sheet {
+      width: min(100%, 480px);
+      background: #fff;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 16px calc(16px + var(--safe-bottom));
+      animation: rise .18s ease-out;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(24px); opacity: .75; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    .sheet-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #eee;
+      flex: 0 0 auto;
+    }
+
+    .sheet-info { min-width: 0; flex: 1; }
+    .sheet-title { font-weight: 800; font-size: 16px; line-height: 1.35; }
+    .sheet-price { margin-top: 7px; color: var(--red); font-weight: 900; font-size: 24px; }
+    .close { background: transparent; width: 34px; height: 34px; border-radius: 50%; color: #8b8f97; font-size: 26px; line-height: 1; }
+
+    .sheet-block { padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .sheet-block h4 { margin: 0 0 10px; font-size: 15px; }
+    .option {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 13px;
+      margin-right: 8px;
+      border-radius: 999px;
+      background: #fff8c7;
+      border: 1px solid #ffe44a;
+      font-weight: 800;
+      color: #282828;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      color: #555b63;
+      font-size: 15px;
+    }
+
+    .summary-row strong { color: var(--red); font-size: 22px; }
+    .primary-full {
+      width: 100%;
+      height: 50px;
+      margin-top: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7b2f, var(--orange));
+      color: #fff;
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    .pay-page {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #f6f7f8;
+      display: none;
+      overflow: auto;
+    }
+
+    .pay-page.show { display: block; }
+
+    .pay-card {
+      width: min(100%, 480px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #fff;
+      padding: 14px 18px 28px;
+    }
+
+    .pay-top {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .pay-top button { background: transparent; font-size: 24px; color: #222; }
+    .pay-amount { text-align: center; padding: 18px 0 12px; }
+    .pay-amount div { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+    .pay-amount strong { font-size: 42px; font-weight: 800; }
+
+    .qr-wrap {
+      margin: 16px auto 14px;
+      width: min(88vw, 360px);
+      border: 1px solid #edf0f2;
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+
+    .pay-name { text-align: center; color: #555b63; font-size: 18px; margin-top: 14px; }
+    .pay-tip { margin: 22px 0 0; padding: 13px; background: #fff9d8; border-radius: 8px; color: #76651f; font-size: 14px; line-height: 1.5; }
+    .pay-link {
+      display: none;
+      margin-top: 16px;
+      height: 48px;
+      border-radius: 999px;
+      background: #1677ff;
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .disclosure {
+      margin-top: 12px;
+      color: #8b8f97;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .chat-page {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: #fff;
+      display: none;
+      width: 100%;
+    }
+
+    .chat-page.show { display: block; }
+
+    .chat-shell {
+      width: min(100%, 480px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-top {
+      height: 74px;
+      padding: 8px 14px 7px;
+      display: grid;
+      grid-template-columns: 44px 1fr 86px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chat-back, .chat-more {
+      background: transparent;
+      color: #202124;
+      height: 42px;
+      display: grid;
+      place-items: center;
+    }
+
+    .chat-back { justify-content: start; font-size: 38px; font-weight: 300; }
+    .chat-more {
+      justify-self: end;
+      min-width: 82px;
+      border: 1px solid #f0f0f0;
+      border-radius: 999px;
+      grid-template-columns: 1fr 1px 1fr;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .chat-more span { font-size: 24px; font-weight: 900; transform: translateY(-2px); }
+    .chat-more i { display: block; width: 1px; height: 24px; background: #e7e7e7; }
+    .chat-more b {
+      width: 25px;
+      height: 25px;
+      border: 4px solid #111;
+      border-radius: 50%;
+      display: block;
+      position: relative;
+    }
+
+    .chat-more b:after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      background: #111;
+      border-radius: 50%;
+    }
+
+    .chat-title { text-align: center; min-width: 0; }
+    .chat-title strong { display: block; font-size: 20px; line-height: 1.1; }
+    .chat-title span { display: block; margin-top: 7px; color: #b0b4bb; font-size: 13px; }
+
+    .chat-product {
+      display: grid;
+      grid-template-columns: 82px 1fr 116px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chat-product img {
+      width: 72px;
+      height: 72px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .chat-product strong {
+      display: block;
+      color: var(--orange);
+      font-size: 22px;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+
+    .chat-product span {
+      display: block;
+      color: #202124;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .chat-product em {
+      display: block;
+      color: #a4a8ae;
+      font-style: normal;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .chat-buy {
+      justify-self: end;
+      width: 106px;
+      height: 46px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--orange);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 16px 14px 110px;
+      overflow: auto;
+    }
+
+    .chat-inputbar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, 480px);
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px calc(12px + var(--safe-bottom));
+      background: #fff;
+    }
+
+    .chat-inputbar input {
+      height: 48px;
+      border: 0;
+      outline: 0;
+      border-radius: 999px;
+      background: #f4f4f5;
+      padding: 0 18px;
+      font-size: 17px;
+      color: #222;
+      min-width: 0;
+    }
+
+    .chat-inputbar input::placeholder { color: #c7c9cd; }
+    .chat-send {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #222;
+      background: #fff;
+      color: #222;
+      font-size: 28px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 9px 0;
+    }
+
+    .msg-row.me {
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: 0 0 auto;
+      background: #111;
+    }
+
+    .message {
+      width: fit-content;
+      max-width: min(72%, 300px);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 15px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .message.me {
+      background: #ffe84a;
+      border-top-right-radius: 4px;
+    }
+
+    .message.seller {
+      background: #f2f3f5;
+      border-top-left-radius: 4px;
+    }
+
+    @media (max-width: 360px) {
+      .bottom-bar { grid-template-columns: 52px 52px 1fr 1fr; gap: 6px; padding-left: 10px; padding-right: 10px; }
+      .want-btn, .buy-btn { font-size: 16px; height: 48px; }
+      .price { font-size: 36px; }
+      .desc { font-size: 18px; }
+      .open-app, .chat-btn { padding-left: 13px; padding-right: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <header class="topbar">
+      <button class="icon-btn" aria-label="返回">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="top-title">闲置宝贝详情<span class="top-sub">h5.item.local</span></div>
+      <button class="icon-btn" aria-label="更多">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      </button>
+    </header>
+
+    <div class="seller-strip hidden">
+      <div class="mini-logo">闲小鱼</div>
+      <div>
+        <strong id="marketName">闲小鱼</strong>
+        <span>Seller fully responsible</span>
+      </div>
+      <button class="open-app" id="openAppBtn" aria-hidden="true"></button>
+    </div>
+
+    <section class="section">
+      <div class="seller-row">
+        <img class="avatar" id="avatar" src="product-main.jpg" alt="卖家头像">
+        <div>
+          <div class="seller-name" id="sellerName">luvu2</div>
+          <div class="seller-meta"><span id="sellerStatus">刚刚擦亮</span> · <span id="location">上海</span></div>
+        </div>
+        <button class="chat-btn" id="chatBtn">聊一聊</button>
+      </div>
+
+      <div class="price-row">
+        <div class="price"><small>¥</small><span id="price">1500</span></div>
+        <span class="ship-tag" id="shipping">包邮</span>
+      </div>
+      <div class="stats">
+        <span id="originalPrice">原价 ¥1888</span>
+        <span id="views">1人浏览</span>
+        <span class="market-pill" id="marketPill"></span>
+      </div>
+
+      <h1 class="title" id="title">光遇耳号</h1>
+      <p class="desc" id="description">感兴趣的话点“我想要”和我私聊吧～</p>
+
+      <div class="notice">
+        <h3>交易说明</h3>
+        <p>下单前请确认商品信息、价格和收款方。Seller fully responsible.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="spec-box" id="specOpen">
+        <div class="spec-label">规格</div>
+        <div class="spec-value" id="specText">光遇耳号 · 电子资料交付</div>
+        <div class="chevron">›</div>
+      </div>
+    </section>
+
+    <section class="section image-section">
+      <img class="product-img" id="productImage" src="product-main.jpg" alt="商品图">
+      <div class="profile-card">
+        <div class="profile-head">
+          <img id="profileAvatar" src="avatar-seller.jpg" alt="卖家头像">
+          <div>
+            <strong id="profileName">luvu2</strong>
+            <span id="profileMeta">刚刚擦亮 | 上海</span>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <b>来闲置 3 年，共卖出 1 件宝贝</b>
+          <i></i>
+          <b>好评率 - ›</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety">
+      Seller fully responsible.
+    </section>
+
+    <nav class="bottom-bar" aria-label="商品操作">
+      <button class="bar-action" id="favBtn" aria-label="收藏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3.5l2.7 5.47 6.03.88-4.36 4.25 1.03 6.01L12 17.27 6.6 20.11l1.03-6.01-4.36-4.25 6.03-.88L12 3.5z" stroke-linejoin="round"/></svg>
+        <span>收藏</span>
+      </button>
+      <button class="bar-action" id="homeBtn" aria-label="卖家主页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>
+        <span>主页</span>
+      </button>
+      <button class="want-btn" id="wantBtn">我想要</button>
+      <button class="buy-btn" id="buyBtn">立即购买</button>
+    </nav>
+  </main>
+
+  <div class="overlay" id="sheetOverlay" aria-hidden="true">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="sheet-head">
+        <img class="sheet-thumb" id="sheetThumb" src="product-main.jpg" alt="商品缩略图">
+        <div class="sheet-info">
+          <div class="sheet-title" id="confirmTitle">确认购买</div>
+          <div class="sheet-price">¥<span id="sheetPrice">1500</span></div>
+        </div>
+        <button class="close" id="closeSheet" aria-label="关闭">×</button>
+      </div>
+      <div class="sheet-block">
+        <h4>选择规格</h4>
+        <span class="option" id="sheetSpec">光遇耳号 · 电子资料交付</span>
+      </div>
+      <div class="sheet-block">
+        <h4>付款确认</h4>
+        <div class="summary-row"><span>商品金额</span><strong>¥<span id="summaryPrice">1500</span></strong></div>
+        <div class="summary-row"><span>配送方式</span><span id="summaryShip">包邮</span></div>
+      </div>
+      <button class="primary-full" id="confirmPay">确认付款 ¥1500</button>
+      <div class="disclosure">Seller fully responsible.</div>
+    </section>
+  </div>
+
+  <section class="pay-page" id="payPage" aria-hidden="true">
+    <div class="pay-card">
+      <div class="pay-top">
+        <button id="backPay" aria-label="返回">‹</button>
+        <span>支付宝扫码付款</span>
+        <span style="width:24px"></span>
+      </div>
+      <div class="pay-amount">
+        <div id="payProductName">光遇耳号</div>
+        <strong>¥<span id="payAmount">1500.00</span></strong>
+      </div>
+      <div class="qr-wrap">
+        <img id="qrImage" src="alipay-qr.jpg" alt="支付宝收款码">
+      </div>
+      <div class="pay-name" id="payeeName">鱼小店 2408(**瑄)</div>
+      <a class="pay-link" id="payLink" href="#" rel="noopener">打开支付宝付款链接</a>
+      <p class="pay-tip">Seller fully responsible.</p>
+      <p class="disclosure">Seller fully responsible.</p>
+    </div>
+  </section>
+
+  <section class="chat-page" id="chatPage" aria-hidden="true">
+    <div class="chat-shell">
+      <header class="chat-top">
+        <button class="chat-back" id="backChat" aria-label="返回">‹</button>
+        <div class="chat-title">
+          <strong id="chatSeller">luvu2</strong>
+          <span>会员名：x***7</span>
+        </div>
+        <button class="chat-more" aria-label="更多"><span>•••</span><i></i><b></b></button>
+      </header>
+      <div class="chat-product">
+        <img id="chatProductImage" src="item-photo.jpg" alt="商品小图">
+        <div>
+          <strong>¥<span id="chatPrice">1500.00</span></strong>
+          <span>含运费0.00元</span>
+          <em id="chatLocation">上海</em>
+        </div>
+        <button class="chat-buy" id="chatBuy">立即购买</button>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-inputbar">
+        <input id="chatInput" type="text" placeholder="想跟 TA 说点什么..." autocomplete="off">
+        <button class="chat-send" id="chatSend" aria-label="发送">+</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">已收到，我会尽快联系你</div>
+
+  <script>
+    const CONFIG = {
+      marketName: "闲小鱼",
+      sellerName: "luvu2",
+      sellerStatus: "刚刚擦亮",
+      location: "上海",
+      title: "光遇耳号",
+      description: "感兴趣的话点“我想要”和我私聊吧～",
+      price: 1500,
+      originalPrice: 1888,
+      sales: "0人想要",
+      views: "1人浏览",
+      shipping: "包邮",
+      spec: "光遇耳号 · 电子资料交付",
+      productImage: "item-photo.jpg",
+      avatar: "avatar-seller.jpg",
+      qrImage: "alipay-qr.jpg",
+      payeeName: "鱼小店 2408(**瑄)",
+      payLink: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const money = (value) => Number(value).toFixed(2);
+
+    function hydrate() {
+      $("marketName").textContent = CONFIG.marketName;
+      $("sellerName").textContent = CONFIG.sellerName;
+      $("sellerStatus").textContent = CONFIG.sellerStatus;
+      $("location").textContent = CONFIG.location;
+      $("price").textContent = CONFIG.price;
+      $("sheetPrice").textContent = CONFIG.price;
+      $("summaryPrice").textContent = CONFIG.price;
+      $("payAmount").textContent = money(CONFIG.price);
+      $("originalPrice").textContent = `原价 ¥${CONFIG.originalPrice}`;
+      $("views").textContent = `${CONFIG.sales} · ${CONFIG.views}`;
+      $("shipping").textContent = CONFIG.shipping;
+      $("summaryShip").textContent = CONFIG.shipping;
+      $("title").textContent = CONFIG.title;
+      $("description").textContent = CONFIG.description;
+      $("specText").textContent = CONFIG.spec;
+      $("sheetSpec").textContent = CONFIG.spec;
+      $("confirmTitle").textContent = CONFIG.title;
+      $("payProductName").textContent = CONFIG.title;
+      $("productImage").src = CONFIG.productImage;
+      $("profileAvatar").src = CONFIG.avatar;
+      $("profileName").textContent = CONFIG.sellerName;
+      $("profileMeta").textContent = `${CONFIG.sellerStatus} | ${CONFIG.location}`;
+      $("sheetThumb").src = CONFIG.productImage;
+      $("avatar").src = CONFIG.avatar;
+      $("qrImage").src = CONFIG.qrImage;
+      $("payeeName").textContent = CONFIG.payeeName;
+      $("confirmPay").textContent = `确认付款 ¥${CONFIG.price}`;
+      $("chatSeller").textContent = CONFIG.sellerName;
+      $("chatProductImage").src = CONFIG.productImage;
+      $("chatPrice").textContent = money(CONFIG.price);
+      $("chatLocation").textContent = CONFIG.location;
+
+      if (CONFIG.payLink) {
+        $("payLink").href = CONFIG.payLink;
+        $("payLink").style.display = "flex";
+      }
+    }
+
+    function showToast(text) {
+      $("toast").textContent = text;
+      $("toast").classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => $("toast").classList.remove("show"), 1800);
+    }
+
+    function openSheet() {
+      $("sheetOverlay").classList.add("show");
+      $("sheetOverlay").setAttribute("aria-hidden", "false");
+    }
+
+    function closeSheet() {
+      $("sheetOverlay").classList.remove("show");
+      $("sheetOverlay").setAttribute("aria-hidden", "true");
+    }
+
+    function showPayPage() {
+      closeSheet();
+      $("payPage").classList.add("show");
+      $("payPage").setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function hidePayPage() {
+      $("payPage").classList.remove("show");
+      $("payPage").setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function openChatPage() {
+      $("chatPage").classList.add("show");
+      $("chatPage").setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (!$("chatBody").dataset.greeted) {
+        const row = document.createElement("div");
+        row.className = "msg-row seller";
+        const avatar = document.createElement("img");
+        avatar.className = "msg-avatar";
+        avatar.src = CONFIG.avatar;
+        avatar.alt = "卖家头像";
+        const bubble = document.createElement("div");
+        bubble.className = "message seller";
+        bubble.textContent = "【自动回复】你好宝宝，可以直接购买不改价";
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        $("chatBody").appendChild(row);
+        $("chatBody").dataset.greeted = "1";
+      }
+      setTimeout(() => $("chatInput").focus(), 80);
+    }
+
+    function closeChatPage() {
+      $("chatPage").classList.remove("show");
+      $("chatPage").setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function sendChatMessage() {
+      const input = $("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const row = document.createElement("div");
+      row.className = "msg-row me";
+      const bubble = document.createElement("div");
+      bubble.className = "message me";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      $("chatBody").appendChild(row);
+      input.value = "";
+      $("chatBody").scrollTop = $("chatBody").scrollHeight;
+    }
+
+    hydrate();
+
+    $("wantBtn").addEventListener("click", openChatPage);
+    $("chatBtn").addEventListener("click", () => showToast("加载失败，请稍后重试"));
+    $("openAppBtn").addEventListener("click", () => showToast("加载失败，请稍后重试"));
+    $("favBtn").addEventListener("click", () => {
+      $("favBtn").classList.toggle("active");
+      showToast($("favBtn").classList.contains("active") ? "已收藏" : "已取消收藏");
+    });
+    $("homeBtn").addEventListener("click", () => showToast("加载失败，请稍后重试"));
+    $("buyBtn").addEventListener("click", openSheet);
+    $("specOpen").addEventListener("click", openSheet);
+    $("closeSheet").addEventListener("click", closeSheet);
+    $("sheetOverlay").addEventListener("click", (event) => {
+      if (event.target === $("sheetOverlay")) closeSheet();
+    });
+    $("confirmPay").addEventListener("click", showPayPage);
+    $("backPay").addEventListener("click", hidePayPage);
+    $("backChat").addEventListener("click", closeChatPage);
+    $("chatBuy").addEventListener("click", () => {
+      closeChatPage();
+      openSheet();
+    });
+    $("chatSend").addEventListener("click", sendChatMessage);
+    $("chatInput").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") sendChatMessage();
+    });
+  </script>
+</body>
+</html>
